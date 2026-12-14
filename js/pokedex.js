@@ -138,10 +138,14 @@ function normalize(text) {
  * @returns {Pokemon[]}
  */
 function getVisiblePokemons() {
-  const query = normalize(criteria.query);
-  let visible = allPokemons.filter((pokemon) =>
-    normalize(pokemon.name).includes(query)
-  );
+  const query = normalize(criteria.query.trim());
+  const numberQuery = query.replace(/^#/, ''); // supprime le # si il y en a un
+
+  let visible = allPokemons.filter((pokemon) => { // filtre les Pokémon dont le nom contient criteria.query
+    const nameMatches = normalize(pokemon.name).includes(query);
+    const numberMatches = numberQuery !== '' && pokemon.number.includes(numberQuery);
+    return nameMatches || numberMatches; 
+  });
 
   visible = [...visible]; // copie : ne pas modifier allPokemons
   if (criteria.sort === 'number') {
@@ -177,9 +181,27 @@ function refreshList() {
  *     quel que soit le tri ou la recherche ;
  *   - elles ont besoin de showDetail et de currentPokemon.
  */
+
 function setupList() {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « setupList ».
-  // TODO ★★★ Les flèches de la fiche : voir la spécification au-dessus de cette fonction. Indices : page de l'étape 2, section « Les flèches ».
+  // 1. La recherche : à chaque lettre, on met à jour le critère puis on réaffiche.
+  searchInput.addEventListener('input', () => {
+    criteria.query = searchInput.value;
+    refreshList();
+  });
+ 
+  // 2. Le tri : on bascule le critère, le texte et l'aria-label du bouton, puis on réaffiche.
+  sortButton.addEventListener('click', () => {
+    if (criteria.sort === 'number') {
+      criteria.sort = 'name';
+      sortButton.textContent = 'A';
+      sortButton.setAttribute('aria-label', 'Trier par numéro');
+    } else {
+      criteria.sort = 'number';
+      sortButton.textContent = '#';
+      sortButton.setAttribute('aria-label', 'Trier par nom');
+    }
+    refreshList();
+  });
 }
 
 /**
