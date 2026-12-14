@@ -352,11 +352,9 @@ async function fetchJson(fileName) {
  * @returns {Promise<Pokemon[]>}
  */
 async function loadPokedex() {
-  const [rawPokemons, typesList, abilitiesList] = await Promise.all([
-    fetchJson('pokemons.json'),
-    fetchJson('types.json'),
-    fetchJson('abilities.json'),
-  ]);
+  const rawPokemons = await fetchJson('pokemons.json');
+  const typesList = await fetchJson('types.json');
+  const abilitiesList = await fetchJson('abilities.json');
   return rawPokemons.map((rawPokemon) => toPokemon(rawPokemon, typesList, abilitiesList));
 }
 
