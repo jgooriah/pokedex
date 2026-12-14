@@ -155,7 +155,12 @@ function formatWeight(hectograms) {
  * @returns {string}
  */
 function getDescription(descriptions) {
-// TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getDescription ».
+  const frenchDescriptions = descriptions.filter((description) => description.language === 'fr');
+  if (frenchDescriptions.length === 0) { // S'il n'y a aucune description française, renvoie ""
+    return '';
+  }
+  const latest = frenchDescriptions.at(-1); // Prendre la dernière description française
+  return latest.flavor_text.replace(/\s+/g, ' ').trim(); // Remplacer les espaces multiples par un seul espace et supprimer les espaces au début et à la fin
 }
 
 /**
