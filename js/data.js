@@ -60,11 +60,6 @@ return String(id).padStart(3, '0');
  * @param {{language: string, name: string}[]} names
  * @returns {string}
  */
-function getFrenchName(names) {
-function getFrenchName(names) {
-const french = names.find((entry) => entry.language === 'fr');
-return french ? french.name : '';
-}}
 
 /**
  * ★ getImage : l'adresse de la grande illustration officielle.
