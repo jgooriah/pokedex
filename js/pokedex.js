@@ -121,7 +121,6 @@ function renderList(pokemons) {
 function normalize(text) {
   return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
-
 /**
  * ★★ getVisiblePokemons : les Pokémon à afficher, d'après les critères de l'utilisateur.
  *
