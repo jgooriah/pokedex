@@ -14,8 +14,19 @@ $pokemons = [
 
 // TODO 4 ★★ À toi de jouer : colle ici le haut de la page (partials/header.php). Pourquoi, découpage et indices : page de l'étape 4, section « TODO 4 ».
 ?>
-<p class="status"><!-- TODO 1 ★ À toi de jouer : le nombre de Pokémon de $pokemons. Pourquoi, découpage et indices : page de l'étape 4, section « TODO 1 ». --> Pokémon</p>
+<p class="status"><?= count($pokemons) ?> Pokémon</p>
 <ul class="grid">
+<?php foreach ($pokemons as $pokemon): ?>
+    <li>
+      <div class="card">
+        <span class="card-number">#<?= str_pad((string) $pokemon['id'], 3, '0', STR_PAD_LEFT) ?></span>
+        <img class="card-image" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/<?= $pokemon['id'] ?>.png" alt="" width="72" height="72">
+        <span class="card-name"><?= htmlspecialchars($pokemon['name']) ?></span>
+      </div>
+    </li>
+  <?php endforeach; ?>
+</ul>
+<?php require __DIR__ . '/partials/footer.php'; ?>
   <!-- TODO 2 ★ À toi de jouer : une carte par Pokémon, avec une boucle foreach autour du <li> ci-dessous. Pourquoi, découpage et indices : page de l'étape 4, section « TODO 2 ». -->
   <li>
     <div class="card">
