@@ -4,6 +4,7 @@
 
 $pageTitle = 'Catalogue';
 
+// Étape 5 : les Pokémon viennent maintenant de la base de données (151 au lieu de 4).
 require __DIR__ . '/src/db.php';
 require __DIR__ . '/src/pokemon.php';
 $pokemons = findAllPokemons(getDb());
@@ -12,7 +13,7 @@ require __DIR__ . '/partials/header.php';
 ?>
 <p class="status"><?= count($pokemons) ?> Pokémon</p>
 <ul class="grid">
-<?php foreach ($pokemons as $pokemon): ?>
+  <?php foreach ($pokemons as $pokemon): ?>
     <li>
       <div class="card">
         <span class="card-number">#<?= str_pad((string) $pokemon['id'], 3, '0', STR_PAD_LEFT) ?></span>
